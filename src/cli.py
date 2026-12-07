@@ -9,6 +9,8 @@ from .config import load_settings, PROJECT_ROOT
 from .extractor import Extractor
 from .pipeline import Pipeline
 
+import utils.transport
+import utils.session
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
