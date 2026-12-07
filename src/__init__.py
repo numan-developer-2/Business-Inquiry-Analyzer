@@ -1,0 +1,1 @@
+"""Business Inquiry Analyzer package."""
