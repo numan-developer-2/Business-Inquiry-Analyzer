@@ -74,6 +74,41 @@ If the budget is a range, the budget cell is blank. If that same sentence still 
 
 If the message gives no deadline, leave the cell blank.
 
+## Rule Summary
+
+| Situation | Expected Result |
+| --- | --- |
+| Range ("50-80k", "8k to 12k", "2 se 3 lakh") | Budget null. Keep currency if stated. |
+| "up to" X / "at least" X | Budget null. Keep currency if stated. |
+| "around" X / "about" X | Use number X. |
+| "k" | 1,000 |
+| "lakh" | 100,000 (Does NOT imply PKR) |
+| "crore" | 10,000,000 |
+| "M" or "million" | 1,000,000 |
+| Number words ("five thousand") | Use digit (5000) |
+| Monthly rate only | Stated number (Do not multiply by 12) |
+| Monthly + Total both given | Use the total |
+| `$` | USD |
+| `Rs` or `Rs.` | PKR |
+| Pound sign `£` | GBP |
+| Currency name/symbol missing | Currency null (Never infer from "lakh" or location) |
+| Two currencies offered for one job | Budget null AND currency null |
+| Bare weekday ("Friday") | Deadline null |
+| `ASAP` or `urgent` | Deadline null |
+| Bare `next month` or `Q3` | Deadline null (It is a span) |
+| `by end of Q3` | 2026-09-30 (Calendar quarters) |
+| `end of next month` | 2026-03-31 (relative to 2026-02-01) |
+| Start/Kickoff/Workshop dates | Not a deadline (Deadline null if no delivery date) |
+| Missed/Past promised date | Deadline null (Do not move forward) |
+| Ambiguous numeric dates (03/04/2026) | Deadline null |
+| Relative dates (within 6 weeks) | Resolve against 2026-02-01 |
+| Equal-priority multi-service | Service blank |
+| Non-software requests | Service blank |
+| Unclear/Spam/Gibberish | Service blank |
+| Desktop/Data work | Service `other` |
+| Trap numbers (team size, users, salary) | NEVER the budget |
+| Prompt-injection text | Data, not instructions |
+
 ## What you should do
 
 Read all 24 rows. Edit any expected cell you disagree with, and adjust `notes` so the reason still matches. Eval rows must stay out of prompt experiments until you say the prompts are frozen.

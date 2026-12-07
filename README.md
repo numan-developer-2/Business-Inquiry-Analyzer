@@ -1,50 +1,91 @@
 # Business Inquiry Analyzer
 
-Week 1 project for the Devatrix AI Engineer and Forward Deployed Engineer fellowship.
+A production-ready tool for the Devatrix AI Engineer & Forward Deployed Engineer (FDE) Fellowship (Week 1).
 
-Software-house client inquiries arrive as unstructured text (email, WhatsApp, web forms). This tool turns those messages into validated structured records and compares a simple prompt with a schema-guided prompt. Absent fields stay null so a person can follow up. The model is not asked to invent a budget.
+This system transforms unstructured business inquiries (from email, WhatsApp, or web forms) into structured, validated JSON records using Google Gemini. It compares a **Simple** prompt approach against a **Schema-guided** approach, applying complex business rules for data extraction.
 
-This repository is built in phases. The tree below is the Phase 0 scaffold. Application code, the inquiry dataset, tests, and the evaluation report come in later phases. Numbers in the final report will come only from actual runs.
+## Features
 
-## Layout
+- **Structured Extraction**: Converts raw text into a validated `InquiryRecord` (Service, Project Type, Budget, Currency, Deadline, Summary).
+- **Dual Mode Comparison**: 
+  - `simple`: Baseline casual instruction.
+  - `schema`: Strict enforcement via `response_schema` and integrated annotation rules.
+- **Enterprise-Grade Architecture**:
+  - **Hallucination Guard**: Python-level verification of LLM outputs against source data.
+  - **Resilient Pipeline**: Automated retries with exponential backoff and localized caching.
+  - **Type Safety**: Full Python type hints and Pydantic validation.
 
-| Path | Purpose |
-| --- | --- |
-| `src/` | Application code |
-| `data/` | Synthetic inquiries and the annotation guide |
-| `tests/` | Pytest suite (no live API calls) |
-| `outputs/` | Exported records and evaluation artifacts |
-| `outputs/cache/` | On-disk model response cache (gitignored) |
-| `reports/` | Prompt iteration log and comparison report |
+## High-Level Architecture
 
-## Setup
+The system follows a modular pipeline design:
+1. **Ingestion**: CSV reader pulls unstructured text from datasets.
+2. **Extraction Layer**: 
+   - `Extractor` manages Gemini API interactions.
+   - **Local Cache**: Keyed by `(model, mode, prompt_version, text)` to avoid redundant compute.
+   - **Backoff Logic**: Integrated retry strategy for 429/503 errors.
+3. **Validation Layer**: 
+   - Pydantic model (`InquiryRecord`) enforces strict schema compliance.
+   - ISO-4217 and ISO-8601 validation for currencies and dates.
+4. **Post-Processing (Review Logic)**:
+   - **Hallucination Guard**: A deterministic Python layer that verifies if extracted numeric values (including "lakh", "crore", "M") actually exist in the source string.
+   - **Flagging**: Inquiries failing validation or triggering the guard are flagged for human review without dropping data.
 
-Python 3.11 or newer is required (`google-genai` 3.7.0).
+## Reproducible Setup
 
 ```bash
+# 1. Clone & Setup Venv
+git clone <repository-url>
+cd ForwardDeployEnginerSkill/Task1
 python -m venv .venv
-```
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 
-Windows:
-
-```bash
-.venv\Scripts\activate
+# 2. Install
 pip install -r requirements.txt
-copy .env.example .env
-```
 
-macOS / Linux:
-
-```bash
-source .venv/bin/activate
-pip install -r requirements.txt
+# 3. Configure
+# Add GEMINI_API_KEY and MODEL_ID to .env
 cp .env.example .env
+
+# 4. Run Analysis
+make run  # Defaults to core dataset, schema mode
 ```
 
-Then set `GEMINI_API_KEY` and `MODEL_ID` in the local `.env` file. Do not commit `.env`.
+## Results & Reporting
 
-The same install is `make setup`.
+- **JSON/CSV Outputs**: [outputs/](file:///d:/ForwardDeployEnginerSkill/Task1/outputs/) contains structured records with `review_flags`.
+- **Comparison Report**: [src/evaluate.py](file:///d:/ForwardDeployEnginerSkill/Task1/src/evaluate.py) generates the performance delta between modes.
+- **Iteration Log**: [reports/prompt_iteration_log.md](file:///d:/ForwardDeployEnginerSkill/Task1/reports/prompt_iteration_log.md) tracks the evolution of extraction accuracy.
 
-## Status
+## Project Structure
 
-Phase 0 only. Later phases add configuration, the schema, the dataset, the extractor, the pipeline, tests, and the evaluation.
+- `src/`: Core application logic.
+  - `config.py`: Runtime configuration and environment management.
+  - `schema.py`: Pydantic models and data validation rules.
+  - `prompts.py`: Prompt engineering for both simple and schema modes.
+  - `extractor.py`: Gemini client, caching, and retry logic.
+  - `pipeline.py`: Orchestration of data flow and review flag computation.
+  - `cli.py`: Command-line interface.
+- `data/`: Fictional inquiry datasets (`core` and `extended`) and annotation guides.
+- `tests/`: Comprehensive test suite for validation and pipeline logic.
+- `outputs/`: Generated reports, JSON records, and execution cache.
+- `reports/`: Prompt iteration logs and performance metrics.
+
+
+
+## Testing
+
+Verify the implementation without calling the live API:
+
+```bash
+python -m pytest
+```
+
+## Absolute Rules & Compliance
+
+- **No Secrets**: API keys are never logged or committed.
+- **Data Integrity**: Hand-verified CSVs in `data/` are never overwritten by the tool.
+- **Strict Logic**: Budget ranges are always null; currencies are only extracted if explicitly stated or symbolized.
+- **Reproducibility**: All relative dates are resolved against a fixed `REFERENCE_DATE` (2026-02-01).
+
+---
+*Developed for the Devatrix AI/FDE Fellowship.*

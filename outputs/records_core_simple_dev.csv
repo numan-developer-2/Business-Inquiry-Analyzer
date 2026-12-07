@@ -1,0 +1,13 @@
+id,text,status,review_flags,needs_review,latency_s,service,project_type,budget,currency,deadline,summary
+inq-01,We need an online store for handmade candles. Budget is 2500 USD and we must launch by 30 April 2026.,provider_error,extraction_failed:provider_error,True,59.843683400016744,,,,,,
+inq-02,Please build an Android app for our clinic appointments. We need it by 2026-06-01. No budget decided yet.,provider_error,extraction_failed:provider_error,True,69.18039960000897,,,,,,
+inq-03,Looking for a chatbot that answers questions from our product FAQ. Budget 800 GBP.,provider_error,extraction_failed:provider_error,True,21.512287399964407,,,,,,
+inq-04,Need a UI redesign for our dashboard.,provider_error,extraction_failed:provider_error,True,25.972505100013223,,,,,,
+inq-05,"Assalam o alaikum, humein aik company website banwani hai. Budget 50k PKR hai.",provider_error,extraction_failed:provider_error,True,17.30926060001366,,,,,,
+inq-06,Mobile app chahiye food delivery ke liye. Budget 5 lakh. Within 6 weeks ho jaye.,provider_error,extraction_failed:provider_error,True,38.00519410002744,,,,,,
+inq-07,We want a maintenance retainer for our existing Laravel site. Somewhere between 400 and 700 EUR per month. Start by end of March.,provider_error,extraction_failed:provider_error,True,20.654469700006302,,,,,,
+inq-08,Our team of 50 needs a simple internal web tool to log hours. Budget is 1200 AED. 10k users will never see it; it is staff only.,provider_error,extraction_failed:provider_error,True,15.743168100016192,,,,,,
+inq-09,Can you help us grow? We have some ideas but nothing specific yet.,provider_error,extraction_failed:provider_error,True,18.712268400005996,,,,,,
+inq-10,hi,provider_error,extraction_failed:provider_error,True,15.185417099972256,,,,,,
+inq-11,The old site is broken. Team of 50 uses it. Please fix it by Friday.,provider_error,extraction_failed:provider_error,True,16.81768470001407,,,,,,
+inq-12,"Humein desktop inventory software chahiye, budget 2 se 3 lakh ke darmiyan. Deadline nahi.",provider_error,extraction_failed:provider_error,True,18.15776430000551,,,,,,
